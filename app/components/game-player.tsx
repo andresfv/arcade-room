@@ -38,6 +38,27 @@ export function GamePlayer({ game }: { game: Game }) {
     }, TICK_MS);
     return () => clearInterval(t);
   }, [engine, over, paused]);
+  // Atajos P / Escape para alternar la pausa (solo sin modal abierto). Aplica a todos los juegos.
+  useEffect(() => {
+    if (over) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code !== "KeyP" && e.key !== "Escape") return;
+      e.preventDefault();
+      setPaused((p) => !p);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [over]);
+  // Auto-pausa al ocultar la pestaña.
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.hidden) setPaused(true);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
   const restart = () => {
     canvasRef.current?.restart();
     setRun(NEW_RUN);
