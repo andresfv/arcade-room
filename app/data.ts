@@ -1,9 +1,7 @@
 // Datos ficticios de Arcade Room.
 // Sustituto temporal de una futura base de datos (ver specs/01-mvp-pantallas-arcade-vault.md).
-
 export type Category = "ARCADE" | "PUZZLE" | "SHOOTER" | "VERSUS";
 export type CategoryFilter = "TODOS" | Category;
-
 export interface Game {
   /** Slug usado en la URL, p. ej. "bloque-buster". */
   id: string;
@@ -18,7 +16,6 @@ export interface Game {
   /** Número de partidas ya formateado, p. ej. "12.4K". */
   plays: string;
 }
-
 export interface ScoreRow {
   rank: number;
   name: string;
@@ -26,7 +23,6 @@ export interface ScoreRow {
   /** Fecha en formato "dd/mm/2026". */
   date: string;
 }
-
 export const GAMES: Game[] = [
   {
     id: "bloque-buster",
@@ -116,16 +112,45 @@ export const GAMES: Game[] = [
     best: 24,
     plays: "4.2K",
   },
+  {
+    id: "asteroides",
+    title: "ASTEROIDS",
+    short: "Rota, propulsa y dispara en un campo de asteroides.",
+    long: "Tu nave vectorial flota en un espacio sin bordes: lo que sale por un lado entra por el otro. Cada roca destruida se parte en fragmentos más rápidos. Atrapa el cristal 3x para disparar en abanico durante cinco segundos.",
+    cat: "SHOOTER",
+    cover: "cover-asteroides",
+    color: "cyan",
+    best: 52300,
+    plays: "8.7K",
+  },
 ];
-
-export const CATS: CategoryFilter[] = ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"];
-
+export const CATS: CategoryFilter[] = [
+  "TODOS",
+  "ARCADE",
+  "PUZZLE",
+  "SHOOTER",
+  "VERSUS",
+];
 export const PLAYERS: string[] = [
-  "PX_KAI", "NEONFOX", "Z3R0COOL", "M00NRYU", "VAULT_07", "GLITCHA",
-  "ATARI_KID", "CYBER_LU", "MAGENTA88", "SCANLINE", "BIT_LORD", "ARKADYA",
-  "DROID_X", "RGB_QUEEN", "PIXEL_DAD", "RETROVIRA", "VECTORX", "JOY_STK",
+  "PX_KAI",
+  "NEONFOX",
+  "Z3R0COOL",
+  "M00NRYU",
+  "VAULT_07",
+  "GLITCHA",
+  "ATARI_KID",
+  "CYBER_LU",
+  "MAGENTA88",
+  "SCANLINE",
+  "BIT_LORD",
+  "ARKADYA",
+  "DROID_X",
+  "RGB_QUEEN",
+  "PIXEL_DAD",
+  "RETROVIRA",
+  "VECTORX",
+  "JOY_STK",
 ];
-
 /**
  * Genera un ranking ficticio determinista a partir de una semilla.
  * Es pura: mismos argumentos producen el mismo resultado en servidor y cliente.
@@ -145,11 +170,17 @@ export function seededScores(seed: number, count = 12): ScoreRow[] {
     const score = base - i * Math.floor(2000 + rand() * 4000);
     const day = String(1 + Math.floor(rand() * 28)).padStart(2, "0");
     const mon = String(1 + Math.floor(rand() * 12)).padStart(2, "0");
-    rows.push({ rank: i + 1, name, score: Math.max(score, 1000), date: `${day}/${mon}/2026` });
+    rows.push({
+      rank: i + 1,
+      name,
+      score: Math.max(score, 1000),
+      date: `${day}/${mon}/2026`,
+    });
   }
-  return rows.sort((a, b) => b.score - a.score).map((r, i) => ({ ...r, rank: i + 1 }));
+  return rows
+    .sort((a, b) => b.score - a.score)
+    .map((r, i) => ({ ...r, rank: i + 1 }));
 }
-
 export function getGame(id: string): Game | undefined {
   return GAMES.find((g) => g.id === id);
 }
