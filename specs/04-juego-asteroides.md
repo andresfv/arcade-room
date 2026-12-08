@@ -1,6 +1,6 @@
 # SPEC 04 — Juego real de Asteroids en el cuadro CRT
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-11-25
 > **Objective:** Portar el juego de referencia `references/started-games/02-asteroids` a un motor TypeScript que se dibuja dentro del cuadro CRT de `/juegos/asteroides/jugar`, conectado al HUD, la pausa y el modal de fin de partida de la plataforma.
@@ -150,30 +150,30 @@ Antes de escribir código, consultar en `node_modules/next/dist/docs/` la guía 
 
 ## Acceptance criteria
 
-- [ ] `pnpm build` termina sin errores.
-- [ ] `pnpm lint` termina sin errores ni advertencias.
-- [ ] `/biblioteca` muestra la tarjeta ASTEROIDS con la portada `cover-asteroides`, y ROCKS sigue presente.
-- [ ] `/juegos/asteroides/jugar` dibuja el juego dentro de `.crt-screen`, que conserva scanlines y viñeta por encima del canvas.
-- [ ] `/juegos/rocas/jugar` y el resto de juegos siguen mostrando la simulación actual.
-- [ ] `←` `→` rotan la nave, `↑` la propulsa y `Espacio` dispara.
-- [ ] Pulsar `Espacio` o las flechas durante la partida no hace scroll en la página.
-- [ ] Destruir un asteroide grande, mediano y pequeño suma 20, 50 y 100 puntos, y el HUD de la plataforma lo refleja.
-- [ ] Al perder una vida, el contador de Vidas del HUD baja en uno y la nave reaparece parpadeando.
-- [ ] Al limpiar todos los asteroides, el Nivel del HUD sube en uno.
-- [ ] Recoger el power-up muestra `3x` con cuenta atrás en el canvas y dispara tres balas durante 5 s.
-- [ ] El canvas no muestra `SCORE`, `NIVEL`, iconos de vidas ni el texto `GAME OVER`.
-- [ ] Nave, asteroides, balas y power-up se dibujan en cian, magenta, amarillo y verde respectivamente.
-- [ ] PAUSA congela el juego y muestra `EN PAUSA`; REANUDAR continúa sin salto de posición.
-- [ ] `P` y `Escape` alternan la pausa.
-- [ ] Cambiar de pestaña y volver deja el juego en pausa.
-- [ ] Perder la última vida abre el modal `FIN DEL JUEGO` con la puntuación final.
-- [ ] FIN abre el modal con la puntuación actual y el juego queda detenido.
-- [ ] GUARDAR PUNTUACIÓN añade a `av_scores` una entrada con `game: "asteroides"` y la puntuación final.
-- [ ] Escribir las iniciales en el modal no mueve ni dispara la nave.
-- [ ] JUGAR DE NUEVO empieza una partida con puntuación 0, 3 vidas y nivel 01.
-- [ ] Salir con SALIR y volver a entrar no duplica la velocidad del juego ni deja listeners de teclado activos (en desarrollo, con el doble montaje de StrictMode, el juego corre a velocidad normal).
-- [ ] La consola del navegador no muestra errores ni avisos de hidratación en `/juegos/asteroides/jugar`.
-- [ ] `CLAUDE.md` documenta `games/`, `CreateGame` y `GAME_ENGINES`.
+- [x] `pnpm build` termina sin errores.
+- [x] `pnpm lint` termina sin errores ni advertencias.
+- [x] `/biblioteca` muestra la tarjeta ASTEROIDS con la portada `cover-asteroides`, y ROCKS sigue presente.
+- [x] `/juegos/asteroides/jugar` dibuja el juego dentro de `.crt-screen`, que conserva scanlines y viñeta por encima del canvas.
+- [x] `/juegos/rocas/jugar` y el resto de juegos siguen mostrando la simulación actual.
+- [x] `←` `→` rotan la nave, `↑` la propulsa y `Espacio` dispara.
+- [x] Pulsar `Espacio` o las flechas durante la partida no hace scroll en la página.
+- [x] Destruir un asteroide grande, mediano y pequeño suma 20, 50 y 100 puntos, y el HUD de la plataforma lo refleja.
+- [x] Al perder una vida, el contador de Vidas del HUD baja en uno y la nave reaparece parpadeando.
+- [x] Al limpiar todos los asteroides, el Nivel del HUD sube en uno.
+- [x] Recoger el power-up muestra `3x` con cuenta atrás en el canvas y dispara tres balas durante 5 s.
+- [x] El canvas no muestra `SCORE`, `NIVEL`, iconos de vidas ni el texto `GAME OVER`.
+- [x] Nave, asteroides, balas y power-up se dibujan en cian, magenta, amarillo y verde respectivamente.
+- [x] PAUSA congela el juego y muestra `EN PAUSA`; REANUDAR continúa sin salto de posición.
+- [x] `P` y `Escape` alternan la pausa.
+- [x] Cambiar de pestaña y volver deja el juego en pausa.
+- [x] Perder la última vida abre el modal `FIN DEL JUEGO` con la puntuación final.
+- [x] FIN abre el modal con la puntuación actual y el juego queda detenido.
+- [x] GUARDAR PUNTUACIÓN añade a `av_scores` una entrada con `game: "asteroides"` y la puntuación final.
+- [x] Escribir las iniciales en el modal no mueve ni dispara la nave.
+- [x] JUGAR DE NUEVO empieza una partida con puntuación 0, 3 vidas y nivel 01.
+- [x] Salir con SALIR y volver a entrar no duplica la velocidad del juego ni deja listeners de teclado activos (en desarrollo, con el doble montaje de StrictMode, el juego corre a velocidad normal).
+- [x] La consola del navegador no muestra errores ni avisos de hidratación en `/juegos/asteroides/jugar`.
+- [x] `CLAUDE.md` documenta `games/`, `CreateGame` y `GAME_ENGINES`.
 
 ---
 
