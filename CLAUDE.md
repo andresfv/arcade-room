@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Proyecto
 
-Arcade Vault: plataforma para jugar online y competir por la mayor cantidad de puntos. La app ya tiene las pantallas del MVP, pero sesión y puntuaciones se simulan en `localStorage` y el catálogo vive en `app/data.ts`. Supabase está conectado solo como base (clientes y verificación, sin tablas ni Auth); las features que lo usen llegarán en specs propias.
+Arcade Vault: plataforma para jugar online y competir por la mayor cantidad de puntos. La app ya tiene las pantallas del MVP. ASTEROIDS (`asteroides`) es el primer juego real: se juega en el cuadro CRT de `/juegos/asteroides/jugar`. El resto del catálogo sigue con la partida simulada. Sesión y puntuaciones se simulan en `localStorage` y el catálogo vive en `app/data.ts`. Supabase está conectado solo como base (clientes y verificación, sin tablas ni Auth); las features que lo usen llegarán en specs propias.
 
 El desarrollo sigue **Spec Driven Design** con los comandos `/spec` y `/spec-impl` de las skills de https://github.com/Klerith/fernando-skills (instalar con `npx skills@latest add Klerith/fernando-skills`). Las features nuevas parten de una spec antes de implementarse.
 
@@ -29,6 +29,31 @@ Usa siempre /frontend-design para diseñar la interfaz de usuario.
   - `@/lib/supabase/server`: `await createClient()` para Server Components, Server Actions y Route Handlers. Usa `cookies()` de `next/headers`; en una página va dentro de `<Suspense>` (Cache Components). Se crea en cada llamada.
   - `@/lib/supabase/client`: `createClient()` para Client Components.
   - `pnpm supabase:check` (`scripts/supabase-check.mjs`, carga `.env.local` con `node --env-file`): verifica URL y clave; imprime `[SUPABASE] OK <url>` y sale 0, o `[SUPABASE] FALTA <VAR>` / `[SUPABASE] ERROR <code>: <message>` y sale 1. Si el proyecto (plan gratuito) está pausado, falla con error de red: reactivarlo desde el Dashboard.
+
+## Motores de juego (`games/`)
+
+Carpeta en la raíz con los juegos reales, en TypeScript puro sin React (import `@/games/...`):
+
+- `games/types.ts`: contrato común. `CreateGame = (canvas, { onStats, onGameOver }) => GameInstance`.
+  - `onStats({ score, lives, level })` se llama al iniciar y cada vez que cambia algún valor.
+  - `onGameOver(finalScore)` se llama una sola vez por partida.
+  - `GameInstance` expone `pause`, `resume`, `restart` (score 0, 3 vidas, nivel 1, en marcha) y `destroy` (cancela `requestAnimationFrame` y quita listeners).
+- `games/index.ts`: registro `GAME_ENGINES` (id de `GAMES` → `CreateGame`) y `getEngine(id)`.
+- `games/asteroides/`: `entities.ts` (constantes, paleta y clases) y `engine.ts` (`createAsteroids`). Port de `references/started-games/02-asteroids`.
+
+Integración en la plataforma:
+
+- `app/components/game-canvas.tsx` monta el motor en un `<canvas width={800} height={600}>`, escalado por CSS al 100% de `.crt-screen`.
+  - Lo crea en `useEffect` y lo destruye en el cleanup, nunca durante el render en servidor.
+  - Aplica `pause`/`resume` desde la prop `paused` y expone `restart` por `ref`.
+- `app/components/game-player.tsx` usa `GameCanvas` si `getEngine(game.id)` existe; si no, mantiene la simulación.
+  - El motor alimenta el HUD de la plataforma (Puntuación, Vidas, Nivel) y abre el modal de fin de partida. El canvas no dibuja HUD propio.
+  - `P`/`Escape` y la auto-pausa por `visibilitychange` aplican a todos los juegos.
+
+Para conectar un juego nuevo:
+
+1. Crea `games/<id>/` con una función que cumpla `CreateGame`. Debe usar resolución fija 800×600, informar por callbacks, poner `preventDefault` en sus teclas e ignorar eventos que vengan de campos de texto.
+2. Regístrala en `GAME_ENGINES` con el mismo `id` que la ficha de `GAMES`.
 
 ## Variables de entorno
 
