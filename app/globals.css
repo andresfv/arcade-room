@@ -1177,6 +1177,13 @@ a {
   );
   pointer-events: none;
 }
+/* Canvas de un motor de games/: escala 800×600 al cuadro 4:3. Queda en flujo normal (sin posicionar),
+   así ::before (viñeta) y ::after (scanlines), que son absolutos, se pintan por encima. */
+.crt-screen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .crt-content {
   position: absolute;
   inset: 0;
